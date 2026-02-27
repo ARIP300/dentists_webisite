@@ -1,0 +1,171 @@
+/* Root variables and base */
+:root{
+  --soft-blue:#4CB8C4;
+  --white:#ffffff;
+  --light-gray:#f4f6f7;
+  --muted:#6b7280;
+  --radius:14px;
+  --shadow: 0 8px 24px rgba(14,30,37,0.08);
+  --shadow-strong: 0 24px 60px rgba(12,40,46,0.12);
+  --transition-fast: 150ms;
+  --transition-medium: 260ms;
+  --transition-slow: 420ms;
+  --glass: rgba(255,255,255,0.6);
+  --teal-grad: linear-gradient(135deg,#4CB8C4 0%, #66D4CC 100%);
+}
+
+/* Reset and base styles */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:#0f1720;
+  background:var(--white);
+  -webkit-font-smoothing:antialiased;
+}
+.container{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* Header / Nav */
+.site-header{position:sticky;top:0;z-index:60;background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.65));backdrop-filter: blur(6px);box-shadow:0 6px 18px rgba(8,20,30,0.04)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;position:relative}
+.logo{font-weight:700;color:var(--soft-blue);font-size:1.05rem}
+.nav-links{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+.nav-links a{color:#0b1220;text-decoration:none;padding:8px;border-radius:10px;transition:all .18s}
+.nav-links a{color:#0b1220;text-decoration:none;padding:8px;border-radius:10px;transition:background var(--transition-fast), transform var(--transition-fast)}
+.nav-links a:hover{background:var(--light-gray);transform:translateY(-3px)}
+.nav-cta{display:flex;gap:10px;align-items:center}
+
+/* Mobile nav toggle */
+.nav-toggle{display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;padding:8px;border-radius:10px;cursor:pointer}
+.nav-toggle:focus{outline:2px solid rgba(76,184,196,0.18)}
+
+/* Mobile: hide nav links by default and show via .nav-open */
+.nav-links{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+@media(max-width:699px){
+  .nav-links{display:none;position:absolute;right:20px;top:64px;background:var(--white);padding:12px;border-radius:12px;box-shadow:var(--shadow);flex-direction:column;min-width:180px;transform-origin:top right;opacity:0;transform:scale(.98);transition:opacity .18s, transform .18s}
+  body.nav-open .nav-links{display:flex;opacity:1;transform:scale(1)}
+  .nav-cta{display:none}
+}
+
+@media(min-width:700px){
+  .nav-toggle{display:none}
+}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;text-decoration:none;border:0;cursor:pointer;font-weight:600;transition:transform var(--transition-medium), box-shadow var(--transition-medium), opacity var(--transition-medium)}
+.btn-ghost{background:transparent;color:var(--soft-blue);border:1px solid rgba(76,184,196,0.12)}
+.btn-primary{background:var(--teal-grad);color:var(--white);box-shadow:0 8px 18px rgba(76,184,196,0.16)}
+.btn:hover{transform:translateY(-4px) scale(1.02);box-shadow:var(--shadow-strong)}
+.btn.large{padding:12px 18px;font-size:1rem}
+
+/* Hero */
+.hero{padding:48px 0 80px;background:linear-gradient(180deg,#f6fcfc, #ffffff)}
+.hero-inner{display:grid;gap:28px}
+.hero-content h1{font-size:1.7rem;margin:0 0 12px}
+.lead{color:var(--muted);margin:0 0 18px;line-height:1.5}
+.hero-actions{display:flex;gap:12px}
+.hero-media{display:flex;justify-content:center}
+.illustration svg{width:260px;height:auto;border-radius:16px;box-shadow:var(--shadow)}
+
+/* Services Section */
+.section{padding:64px 0}
+.section-title{font-size:1.4rem;margin:0 0 8px}
+.section-sub{color:var(--muted);margin:0 0 20px}
+.services-grid{display:grid;grid-template-columns:repeat(1,1fr);gap:18px}
+.card{background:var(--white);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.service-card{display:flex;flex-direction:column;gap:12px;transition:transform .18s, box-shadow .18s}
+.service-card{display:flex;flex-direction:column;gap:12px;transition:transform .18s, box-shadow .18s}
+.service-card .icon{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:12px;background:linear-gradient(180deg,rgba(76,184,196,0.06), rgba(102,212,204,0.03));transition:transform var(--transition-medium), box-shadow var(--transition-medium), background var(--transition-medium)}
+.service-card .icon i{font-size:28px;color:var(--soft-blue);line-height:1;transition:transform var(--transition-medium)}
+.service-card:hover{transform:translateY(-10px);box-shadow:var(--shadow-strong)}
+.service-card:hover .icon{transform:scale(1.06);background:linear-gradient(180deg,rgba(76,184,196,0.12), rgba(102,212,204,0.06))}
+.service-card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(12,40,46,0.08)}
+
+/* Doctors */
+.soft-bg{background:var(--light-gray)}
+.doctors-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px}
+.doctor-card .avatar{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,#eafdfc,#dff3f7);box-shadow:0 6px 18px rgba(12,40,46,0.06);margin-bottom:12px;display:block}
+.doctor-card img.avatar{width:88px;height:88px;object-fit:cover;border-radius:50%;display:block;margin-bottom:12px}
+.doctor-card{transition:transform var(--transition-medium), box-shadow var(--transition-medium)}
+.doctor-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-strong)}
+.doctor-card p.muted{color:var(--muted);margin:0 0 8px}
+
+/* Appointment form */
+.appointment-card{max-width:900px;margin:0 auto}
+.form-grid{display:grid;gap:12px}
+.form-grid label{display:block}
+.form-grid span{display:block;margin-bottom:6px;font-weight:600}
+input,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #e8eef0;background:transparent;transition:box-shadow var(--transition-medium), border-color var(--transition-medium), transform var(--transition-fast)}
+input:focus,select:focus{outline:none;box-shadow:0 8px 26px rgba(76,184,196,0.12);border-color:var(--soft-blue);transform:translateY(-2px)}
+.form-actions{text-align:right;margin-top:12px}
+
+/* Testimonials */
+.testimonials-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.testimonial-card{transition:transform var(--transition-medium), box-shadow var(--transition-medium)}
+.testimonial-card .stars{color:#f5a623;margin-bottom:8px}
+.testimonial-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-strong)}
+
+/* Contact */
+.contact-grid{display:grid;gap:20px}
+.map-placeholder{background:linear-gradient(135deg,#eef9f8,#fff);height:220px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:transform var(--transition-medium), box-shadow var(--transition-medium)}
+.map-placeholder:hover{transform:translateY(-6px) scale(1.01);box-shadow:var(--shadow-strong)}
+
+/* Footer */
+.footer{padding:36px 0}
+.footer-inner{display:flex;flex-direction:column;gap:8px;align-items:center}
+.footer-links a{margin-right:12px;color:var(--muted);text-decoration:none}
+
+/* Responsive: larger screens */
+@media(min-width:700px){
+  .hero-inner{grid-template-columns:1fr 420px;align-items:center}
+  .hero-content h1{font-size:2.4rem}
+  .services-grid{grid-template-columns:repeat(3,1fr)}
+  .doctors-grid{grid-template-columns:repeat(3,1fr)}
+  .testimonials-grid{grid-template-columns:repeat(3,1fr)}
+  .form-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr 1fr}
+  .doctor-card img.avatar{width:110px;height:110px}
+}
+
+/* Simple fade-up reveal for cards with stagger */
+.card{opacity:0;transform:translateY(10px);animation:fadeUp .56s ease forwards;}
+.services-grid .card:nth-child(1){animation-delay:.06s}
+.services-grid .card:nth-child(2){animation-delay:.12s}
+.services-grid .card:nth-child(3){animation-delay:.18s}
+.services-grid .card:nth-child(4){animation-delay:.24s}
+.services-grid .card:nth-child(5){animation-delay:.30s}
+.services-grid .card:nth-child(6){animation-delay:.36s}
+.doctors-grid .card:nth-child(1){animation-delay:.08s}
+.doctors-grid .card:nth-child(2){animation-delay:.14s}
+.doctors-grid .card:nth-child(3){animation-delay:.20s}
+.testimonials-grid .card:nth-child(1){animation-delay:.08s}
+.testimonials-grid .card:nth-child(2){animation-delay:.14s}
+.testimonials-grid .card:nth-child(3){animation-delay:.20s}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Hero photo sizing */
+.hero-photo{width:100%;height:260px;object-fit:cover;border-radius:16px;box-shadow:var(--shadow);display:block}
+@media(min-width:700px){
+  .hero-photo{height:420px}
+}
+
+/* Make hero photo transitions smooth for parallax */
+.hero-photo{transition:transform var(--transition-slow) cubic-bezier(.16,.84,.44,1)}
+
+/* Toast / inline notification for form success */
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-8px);background:var(--soft-blue);color:var(--white);padding:12px 18px;border-radius:12px;box-shadow:var(--shadow-strong);opacity:0;pointer-events:none;transition:transform var(--transition-medium), opacity var(--transition-medium)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+
+/* focus-visible improvements */
+:focus{outline: none}
+a:focus,button:focus,input:focus,select:focus{outline:3px solid rgba(76,184,196,0.12);outline-offset:3px}
+
+@media(min-width:1100px){
+  .container{max-width:1200px}
+}
+
+/* Accessibility & small tweaks */
+a{color:inherit}
+p.muted{color:var(--muted)}
